@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рейс 19 — 5 декабря 1945 · Интерактивный таймлайн</title>
+<meta name="description" content="Пять торпедоносцев Avenger и спасательный самолёт исчезли над Атлантикой 5 декабря 1945 года. Интерактивная хроника без мистики — только факты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23c9a227' stroke-width='2'/%3E%3Cpath d='M16 5 L19 16 L16 27 L13 16 Z' fill='%23c9a227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ БАЗА ============ */
+:root{
+  --bg:#060d15;
+  --bg2:#0a1724;
+  --panel:#0d1f30;
+  --panel2:#0a1826;
+  --paper:#eadfc0;
+  --paper2:#d8c9a0;
+  --ink:#101a24;
+  --brass:#c9a227;
+  --brass2:#e3c565;
+  --red:#c14b3a;
+  --teal:#3d8b9c;
+  --muted:#9db0bd;
+  --line:rgba(234,223,192,.16);
+  --line2:rgba(234,223,192,.08);
+  --serif:'Playfair Display',serif;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'Manrope',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--brass);color:var(--ink)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:#24435a;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+
+.noise{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--brass));z-index:200}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:84px;position:relative}
+
+/* ============ ШАПКА ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:64px;
+  display:flex;align-items:center;
+  background:rgba(6,13,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.head-in{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo svg{width:30px;height:30px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo b{font-family:var(--serif);font-size:19px;letter-spacing:.04em}
+.logo span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);display:block;margin-top:-3px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:8px 12px;border-radius:6px;white-space:nowrap;transition:.25s;
+}
+nav a:hover{color:var(--paper)}
+nav a.active{color:var(--brass);background:rgba(201,162,39,.08)}
+
+/* ============ ГЕРОЙ ============ */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 90px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0%,rgba(6,13,21,.55) 70%,var(--bg) 100%);z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.compass{position:absolute;right:-70px;top:50%;margin-top:-270px;width:540px;height:540px;opacity:.16;z-index:1;animation:spin 90s linear infinite;pointer-events:none}
+.cp-ring{fill:none;stroke:var(--paper);stroke-width:1}
+.cp-ring.thin{stroke-width:.5;opacity:.6}
+.cp-star{fill:var(--brass);opacity:.5}
+.cp-dot{fill:var(--brass)}
+.compass text{fill:var(--paper);font-family:var(--serif);font-size:15px;font-weight:700}
+.hero-ghost{
+  position:absolute;right:-2%;top:8%;z-index:1;font-family:var(--serif);font-weight:800;
+  font-size:clamp(200px,34vw,460px);line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(234,223,192,.10);pointer-events:none;user-select:none;
+}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:44px;height:1px;background:var(--brass)}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(58px,10.5vw,138px);line-height:.95;margin:22px 0 6px;letter-spacing:.01em}
+.hero h1 .num{color:var(--brass)}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,27px);color:var(--paper2);max-width:640px}
+.hero-text{max-width:560px;color:var(--muted);margin-top:20px;font-size:16.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--paper2)}
+.hero-meta b{color:var(--brass);font-weight:600}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:4px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid var(--brass);transition:.3s;
+}
+.btn.solid{background:var(--brass);color:var(--ink);font-weight:600}
+.btn.solid:hover{background:var(--brass2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,39,.25)}
+.btn.ghost{color:var(--paper);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--brass);color:var(--brass);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--muted)}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--brass),transparent);display:block;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ БЕГУЩАЯ СТРОКА ============ */
+.ticker{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:var(--bg2);overflow:hidden;padding:13px 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 36s linear infinite}
+.ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--muted);white-space:nowrap;padding-right:18px}
+.ticker b{color:var(--brass);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ СТАТИСТИКА ============ */
+.stats{padding:80px 0 30px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.stat{background:var(--bg2);padding:34px 22px;text-align:center;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:0;transition:.4s}
+.stat:hover::before{opacity:1}
+.stat .n{font-family:var(--serif);font-size:clamp(40px,5vw,62px);font-weight:800;color:var(--paper);line-height:1}
+.stat .n.zero{color:var(--red)}
+.stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:12px;line-height:1.6}
+.stats-note{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:22px}
+.stats-note b{color:var(--red);font-weight:600}
+
+/* ============ ЗАГОЛОВКИ СЕКЦИЙ ============ */
+.sec{padding:110px 0}
+.sec-head{margin-bottom:56px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.08;margin-top:18px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:16px}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--teal)}
+
+/* ============ КАРТА ============ */
+.map-shell{border:1px solid var(--line);background:linear-gradient(180deg,#0a1a29,#081422);position:relative;overflow:hidden}
+.map-shell::before,.map-shell::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--brass);opacity:.5;z-index:3;pointer-events:none}
+.map-shell::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.map-shell::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.map-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.map-top .coords{color:var(--brass)}
+.map-svg{display:block;width:100%;height:auto}
+.map-svg .land{fill:#12283a;stroke:rgba(234,223,192,.35);stroke-width:1.2}
+.map-svg .island{fill:#12283a;stroke:rgba(234,223,192,.3);stroke-width:1}
+.map-svg .grid{stroke:rgba(234,223,192,.06);stroke-width:1}
+.map-svg .lbl{fill:rgba(234,223,192,.4);font-family:var(--mono);letter-spacing:.3em}
+.map-svg .lbl-land{fill:rgba(234,223,192,.55);font-family:var(--mono);letter-spacing:.34em}
+.map-svg .lbl-sm{fill:rgba(234,223,192,.5);font-family:var(--mono);letter-spacing:.12em}
+.map-svg .stream{fill:none;stroke:rgba(61,139,156,.55);stroke-width:2;stroke-dasharray:3 9;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.map-svg .route{fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linecap:round;transition:stroke-dashoffset 3s ease}
+.map-svg .route-uncertain{fill:none;stroke:var(--brass);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round;opacity:.75}
+.map-svg .route-mariner{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round;opacity:.85}
+.map-svg .search-area{fill:rgba(201,162,39,.05);stroke:rgba(201,162,39,.5);stroke-width:1.4;stroke-dasharray:8 7}
+.map-marker{cursor:pointer}
+.map-marker .core{fill:var(--brass);stroke:#060d15;stroke-width:2}
+.map-marker .core.teal{fill:var(--teal)}
+.map-marker .core.red{fill:var(--red)}
+.map-marker .pulse{fill:none;stroke:var(--brass);stroke-width:1.4;opacity:.7;transform-box:fill-box;transform-origin:center;animation:mpulse 2.4s ease-out infinite}
+.map-marker .pulse.teal{stroke:var(--teal)}
+.map-marker .pulse.red{stroke:var(--red)}
+@keyframes mpulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.map-marker:hover .core{stroke:var(--paper)}
+.map-marker text{fill:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.1em;paint-order:stroke;stroke:#081422;stroke-width:4px}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px 30px;padding:16px 20px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.map-legend i{display:inline-block;width:30px;height:0;border-top:2px solid var(--brass);vertical-align:middle;margin-right:9px}
+.map-legend i.dash{border-top-style:dashed}
+.map-legend i.teal{border-color:var(--teal)}
+.map-legend i.circ{width:14px;height:14px;border:1.5px dashed var(--brass);border-radius:50%;vertical-align:-3px}
+.map-hint{padding:0 20px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.map-hint b{color:var(--brass);font-weight:500}
+
+/* ============ ТАЙМЛАЙН ============ */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:54px}
+.filter-btn{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:11px 20px;border-radius:100px;transition:.3s;
+}
+.filter-btn:hover{border-color:var(--brass);color:var(--paper)}
+.filter-btn.on{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:600}
+.timeline{position:relative;padding:10px 0 20px}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,var(--brass) 8%,var(--teal) 55%,var(--red) 92%,transparent);
+  opacity:.5;
+}
+.tl-item{position:relative;width:calc(50% - 46px);margin-bottom:44px}
+.tl-item.left{margin-right:auto}
+.tl-item.right{margin-left:auto}
+.tl-dot{
+  position:absolute;top:34px;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--brass);z-index:2;
+}
+.tl-dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--brass);opacity:.4;animation:mpulse 2.6s ease-out infinite}
+.tl-item.left .tl-dot{right:-53px}
+.tl-item.right .tl-dot{left:-53px}
+.tl-card{
+  display:block;width:100%;text-align:left;background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);padding:26px 26px 20px;position:relative;color:var(--paper);
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.tl-card::before,.tl-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--brass);opacity:0;transition:.35s}
+.tl-card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.tl-card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.tl-card:hover{transform:translateY(-5px);border-color:rgba(201,162,39,.55);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.tl-card:hover::before,.tl-card:hover::after{opacity:1}
+.tl-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.tl-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tl-time{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--brass);line-height:1}
+.tl-title{display:block;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;margin:12px 0 10px}
+.tl-short{display:block;color:var(--muted);font-size:14.5px;line-height:1.6}
+.tl-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 11px;border-radius:100px;border:1px solid}
+.tag.flight{color:#7fc4d4;border-color:rgba(61,139,156,.5);background:rgba(61,139,156,.1)}
+.tag.search{color:var(--brass2);border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.1)}
+.tag.investigation{color:#e08a7a;border-color:rgba(193,75,58,.5);background:rgba(193,75,58,.1)}
+.tl-open{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
+.tl-card:hover .tl-open{letter-spacing:.22em}
+.tl-open{transition:.3s}
+.tl-hint{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);margin-top:10px}
+.tl-hint b{color:var(--brass);font-weight:500}
+
+/* ============ РАДИОЖУРНАЛ ============ */
+.radio-shell{border:1px solid var(--line);background:#050b12;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.radio-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.radio-head .live{display:flex;align-items:center;gap:9px;color:var(--paper2)}
+.radio-head .live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.radio-body{padding:26px 22px 10px;min-height:330px;font-family:var(--mono);font-size:14px;line-height:2}
+.radio-line{color:var(--paper2);white-space:pre-wrap;word-break:break-word}
+.radio-line .rt{color:var(--teal)}
+.radio-line .rw{color:var(--brass2)}
+.radio-line .rx{color:var(--paper)}
+.radio-line.dim{color:var(--muted)}
+.cursor{display:inline-block;width:9px;height:17px;background:var(--brass);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+.radio-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px 22px 24px}
+.radio-btn{background:var(--brass);border:0;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:13px 24px;border-radius:4px;transition:.3s}
+.radio-btn:hover{background:var(--brass2)}
+.radio-btn:disabled{opacity:.4;cursor:wait}
+.radio-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+
+/* ============ ВЕРСИИ ============ */
+.theories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.theory{border:1px solid var(--line);background:linear-gradient(165deg,var(--panel),var(--panel2));padding:26px;position:relative;transition:border-color .3s,transform .3s}
+.theory:hover{border-color:rgba(201,162,39,.45);transform:translateY(-4px)}
+.theory-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;cursor:pointer;background:none;border:0;width:100%;text-align:left;color:var(--paper);padding:0}
+.theory-num{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.2em}
+.theory h3{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.3;margin-top:8px}
+.theory .plus{font-family:var(--mono);color:var(--brass);font-size:20px;line-height:1;transition:.35s;flex-shrink:0}
+.theory.open .plus{transform:rotate(45deg)}
+.theory p{color:var(--muted);font-size:14px;margin-top:12px}
+.theory-extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.theory-extra>div{overflow:hidden}
+.theory.open .theory-extra{grid-template-rows:1fr}
+.theory-extra p{color:var(--paper2);font-size:13.5px;border-top:1px dashed var(--line2);padding-top:14px;margin-top:14px}
+.meter{margin-top:20px}
+.meter .ml{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.meter .ml b{color:var(--brass);font-weight:600}
+.meter .bar{height:5px;background:rgba(234,223,192,.1);border-radius:3px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--brass));border-radius:3px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.theory.inview .meter .bar i{width:var(--p)}
+
+/* ============ ИЗВЕСТНО / НЕИЗВЕСТНО ============ */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--line);padding:34px;position:relative}
+.panel.known{border-top:3px solid var(--teal)}
+.panel.unknown{border-top:3px solid var(--red)}
+.panel h3{font-family:var(--serif);font-size:26px;font-weight:700;margin-bottom:6px}
+.panel .psub{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.panel li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line2);color:var(--paper2);font-size:15px;align-items:flex-start}
+.panel li:last-child{border-bottom:0}
+.mark{flex-shrink:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600;margin-top:1px}
+.known .mark{border:1px solid var(--teal);color:#7fc4d4}
+.unknown .mark{border:1px solid var(--red);color:#e08a7a}
+.quote{
+  margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--brass);
+  background:linear-gradient(160deg,var(--panel),var(--panel2));padding:34px 38px;
+}
+.quote p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,25px);line-height:1.5;color:var(--paper)}
+.quote cite{display:block;margin-top:16px;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+
+/* ============ ПОДВАЛ ============ */
+footer{border-top:1px solid var(--line2);background:var(--bg2);padding:64px 0 40px;text-align:center}
+footer .f-title{font-family:var(--serif);font-size:30px;font-weight:700}
+footer .f-title span{color:var(--brass)}
+footer .f-meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:14px;line-height:2}
+footer .f-note{font-size:13px;color:var(--muted);max-width:560px;margin:22px auto 0}
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;
+  background:var(--brass);border:0;color:var(--ink);font-size:20px;font-weight:700;
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brass2)}
+
+/* ============ МОДАЛЬНОЕ ОКНО ============ */
+.modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:.35s}
+.modal.open{visibility:visible;opacity:1}
+.modal-bg{position:absolute;inset:0;background:rgba(3,7,12,.78);backdrop-filter:blur(6px)}
+.modal-box{
+  position:relative;width:min(740px,100%);max-height:88svh;overflow-y:auto;
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(193,75,58,.06),transparent 55%),
+    radial-gradient(ellipse at 10% 90%,rgba(61,139,156,.07),transparent 55%),
+    linear-gradient(170deg,#f0e4c0,#e6d8ae);
+  color:var(--ink);padding:46px 48px 34px;transform:translateY(26px) scale(.98);transition:.4s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+}
+.modal.open .modal-box{transform:none}
+.modal-box::before{content:"";position:absolute;inset:10px;border:1px solid rgba(16,26,36,.25);pointer-events:none}
+.stamp{
+  position:absolute;top:34px;right:36px;transform:rotate(8deg);
+  border:2.5px solid var(--red);color:var(--red);border-radius:4px;
+  font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.24em;
+  padding:7px 13px;opacity:.75;mix-blend-mode:multiply;text-transform:uppercase;
+}
+.modal-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#7a5c14;display:flex;gap:14px;align-items:center}
+.modal-kicker::after{content:"";flex:1;height:1px;background:rgba(16,26,36,.25)}
+.modal-time{font-family:var(--serif);font-size:clamp(44px,7vw,64px);font-weight:800;line-height:1;margin:18px 0 4px;color:#0d1a26}
+.modal-date{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5c4a1e}
+.modal h3{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.2;margin:20px 0 16px;color:#0d1a26}
+.modal-body p{font-size:15.5px;line-height:1.75;color:#24333f;margin-bottom:14px}
+.modal-facts{margin:22px 0 6px;border-top:1px dashed rgba(16,26,36,.3);padding-top:18px}
+.modal-facts h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#7a5c14;margin-bottom:12px}
+.modal-facts li{position:relative;padding-left:22px;font-size:14px;color:#24333f;padding-top:4px;padding-bottom:4px}
+.modal-facts li::before{content:"▸";position:absolute;left:2px;color:#a07d1c}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(16,26,36,.25)}
+.modal-nav{display:flex;gap:10px}
+.mbtn{background:transparent;border:1px solid rgba(16,26,36,.4);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:11px 18px;border-radius:3px;transition:.25s}
+.mbtn:hover{background:var(--ink);color:var(--paper)}
+.mbtn.close{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mbtn.close:hover{background:#24333f}
+.modal-count{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#5c4a1e}
+.modal-x{position:absolute;top:16px;left:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(16,26,36,.35);background:transparent;color:var(--ink);font-size:17px;line-height:1;transition:.25s;z-index:2}
+.modal-x:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ============ АНИМАЦИИ ПОЯВЛЕНИЯ ============ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============ АДАПТИВ ============ */
+@media(max-width:1020px){
+  .theories{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(4),.stat:nth-child(5){grid-column:span 1}
+}
+@media(max-width:820px){
+  .timeline::before{left:8px}
+  .tl-item{width:calc(100% - 44px);margin-left:44px !important;margin-right:0 !important}
+  .tl-item .tl-dot{left:-37px !important;right:auto !important}
+  .dual{grid-template-columns:1fr}
+  .compass{width:340px;height:340px;right:-120px;margin-top:-170px;opacity:.1}
+  .modal-box{padding:36px 24px 28px}
+  .stamp{top:auto;bottom:24px;right:22px}
+}
+@media(max-width:620px){
+  .theories{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:76px 0}
+  .hero{padding:110px 0 80px}
+  .logo span{display:none}
+  .panel{padding:26px 22px}
+  .quote{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="progress" id="progress"></div>
+
+<!-- ШАПКА -->
+<header>
+  <div class="head-in">
+    <a class="logo" href="#top" aria-label="Рейс 19 — на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#c9a227" stroke-width="1.6"/><path d="M16 4 L19 16 L16 28 L13 16 Z" fill="#c9a227"/><circle cx="16" cy="16" r="2.4" fill="#060d15" stroke="#c9a227"/></svg>
+      <span><b>Рейс 19</b><span>FLIGHT 19 · 1945</span></span>
+    </a>
+    <nav id="nav">
+      <a href="#top">Главная</a>
+      <a href="#map">Карта</a>
+      <a href="#timeline">Таймлайн</a>
+      <a href="#radio">Радиосвязь</a>
+      <a href="#theories">Версии</a>
+      <a href="#summary">Итоги</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero" id="top">
+  <canvas id="ocean"></canvas>
+  <div class="hero-ghost" aria-hidden="true">19</div>
+  <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
+    <circle class="cp-ring" cx="100" cy="100" r="98"/>
+    <circle class="cp-ring thin" cx="100" cy="100" r="78"/>
+    <g id="compassTicks"></g>
+    <polygon class="cp-star" points="100,16 108,92 184,100 108,108 100,184 92,108 16,100 92,92"/>
+    <text x="100" y="36" text-anchor="middle">N</text>
+    <text x="166" y="105" text-anchor="middle">E</text>
+    <text x="100" y="172" text-anchor="middle">S</text>
+    <text x="34" y="105" text-anchor="middle">W</text>
+    <circle class="cp-dot" cx="100" cy="100" r="5"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Архив ВМС США · Дело № 19 · Рассекречено</p>
+    <h1>Рейс <span class="num">19</span></h1>
+    <p class="hero-sub">Пять торпедоносцев. Двадцать семь человек. Один океан.</p>
+    <p class="hero-text">5 декабря 1945 года звено учебных самолётов Avenger исчезло над Атлантикой у берегов Флориды. Через несколько часов пропал и спасательный самолёт. Ни одного обломка. Это история самого известного авиационного исчезновения — без мистики, только факты и вопросы.</p>
+    <div class="hero-meta">
+      <span><b>ДАТА</b> · 5 ДЕКАБРЯ 1945</span>
+      <span><b>МЕСТО</b> · 28°35′ С.Ш. · 80° З.Д.</span>
+      <span><b>РАЙОН</b> · АТЛАНТИКА, У ФЛОРИДЫ</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn solid" href="#timeline">Открыть таймлайн ↓</a>
+      <a class="btn ghost" href="#map">Карта района</a>
+    </div>
+  </div>
+  <div class="scroll-hint">ЛИСТАЙТЕ ВНИЗ<i></i></div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>РЕЙС <b>19</b> ✦ 5 ДЕКАБРЯ 1945 ✦ ФОРТ-ЛОДЕРДЕЙЛ ✦ 28°35′ С.Ш. · 80° З.Д. ✦ <b>27 ЧЕЛОВЕК НЕ ВЕРНУЛИСЬ</b> ✦ НИ ОДНОГО ОБЛОМКА ✦ </span>
+    <span>РЕЙС <b>19</b> ✦ 5 ДЕКАБРЯ 1945 ✦ ФОРТ-ЛОДЕРДЕЙЛ ✦ 28°35′ С.Ш. · 80° З.Д. ✦ <b>27 ЧЕЛОВЕК НЕ ВЕРНУЛИСЬ</b> ✦ НИ ОДНОГО ОБЛОМКА ✦ </span>
+  </div>
+</div>
+
+<!-- СТАТИСТИКА -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="n" data-count="5">0</div><div class="l">Самолётов<br>в звене</div></div>
+      <div class="stat"><div class="n" data-count="14">0</div><div class="l">Пилотов<br>и стрелков</div></div>
+      <div class="stat"><div class="n" data-count="13">0</div><div class="l">Экипаж<br>спасателя</div></div>
+      <div class="stat"><div class="n" data-count="27">0</div><div class="l">Человек<br>не вернулись</div></div>
+      <div class="stat"><div class="n zero" data-count="0">0</div><div class="l">Найдено<br>обломков</div></div>
+    </div>
+    <p class="stats-note reveal">ПОСЛЕДНИЙ СИГНАЛ ЗВЕНА — <b>15:40</b> · ПОСЛЕДНИЙ СИГНАЛ MARINER — <b>19:27</b></p>
+  </div>
+</section>
+
+<!-- КАРТА -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-num">01 · КАРТА</p>
+      <h2>Район исчезновения</h2>
+      <p>Атлантика к востоку от Флориды и Багамских островов. Нажмите на маркер, чтобы открыть связанное событие из таймлайна.</p>
+    </div>
+
+    <div class="map-shell reveal">
+      <div class="map-top">
+        <span>НАВИГАЦИОННАЯ КАРТА · ЛИСТ 19-A</span>
+        <span class="coords" id="coords">КУРСОР: — · —</span>
+      </div>
+
+      <svg class="map-svg" id="mapSvg" viewBox="0 0 900 640" role="img" aria-label="Карта района исчезновения рейса 19">
+        <!-- сетка -->
+        <g>
+          <line class="grid" x1="0" y1="80" x2="900" y2="80"/><line class="grid" x1="0" y1="160" x2="900" y2="160"/>
+          <line class="grid" x1="0" y1="240" x2="900" y2="240"/><line class="grid" x1="0" y1="320" x2="900" y2="320"/>
+          <line class="grid" x1="0" y1="400" x2="900" y2="400"/><line class="grid" x1="0" y1="480" x2="900" y2="480"/>
+          <line class="grid" x1="0" y1="560" x2="900" y2="560"/>
+          <line class="grid" x1="100" y1="0" x2="100" y2="640"/><line class="grid" x1="200" y1="0" x2="200" y2="640"/>
+          <line class="grid" x1="300" y1="0" x2="300" y2="640"/><line class="grid" x1="400" y1="0" x2="400" y2="640"/>
+          <line class="grid" x1="500" y1="0" x2="500" y2="640"/><line class="grid" x1="600" y1="0" x2="600" y2="640"/>
+          <line class="grid" x1="700" y1="0" x2="700" y2="640"/><line class="grid" x1="800" y1="0" x2="800" y2="640"/>
+        </g>
+        <text class="lbl" x="14" y="72" font-size="10">32° С.Ш.</text>
+        <text class="lbl" x="14" y="232" font-size="10">28° С.Ш.</text>
+        <text class="lbl" x="14" y="392" font-size="10">24° С.Ш.</text>
+        <text class="lbl" x="94" y="628" font-size="10">84° З.Д.</text>
+        <text class="lbl" x="494" y="628" font-size="10">80° З.Д.</text>
+        <text class="lbl" x="794" y="628" font-size="10">76° З.Д.</text>
+
+        <!-- суша -->
+        <path class="land" d="M 55 50 L 150 62 L 300 42 L 375 52 L 432 82 L 462 148 L 452 248 L 478 348 L 462 448 L 428 538 L 402 562 L 382 522 L 338 422 L 288 302 L 242 192 L 208 122 L 120 108 L 58 118 Z"/>
+        <path class="land" d="M 0 600 L 240 588 L 480 598 L 720 612 L 900 606 L 900 640 L 0 640 Z"/>
+        <ellipse class="island" cx="560" cy="300" rx="30" ry="11" transform="rotate(-18 560 300)"/>
+        <ellipse class="island" cx="615" cy="345" rx="22" ry="9" transform="rotate(-18 615 345)"/>
+        <ellipse class="island" cx="665" cy="395" rx="17" ry="7" transform="rotate(-18 665 395)"/>
+        <ellipse class="island" cx="520" cy="255" rx="15" ry="6" transform="rotate(-18 520 255)"/>
+        <ellipse class="island" cx="545" cy="390" rx="34" ry="13" transform="rotate(-25 545 390)"/>
+
+        <!-- подписи -->
+        <text class="lbl" x="600" y="150" font-size="13">АТЛАНТИЧЕСКИЙ ОКЕАН</text>
+        <text class="lbl" x="60" y="330" font-size="11" transform="rotate(-90 60 330)">МЕКСИКАНСКИЙ ЗАЛИВ</text>
+        <text class="lbl-land" x="300" y="250" font-size="14" transform="rotate(-78 300 250)">ФЛОРИДА</text>
+        <text class="lbl-sm" x="590" y="330" font-size="10">БАГАМЫ</text>
+        <text class="lbl-sm" x="430" y="622" font-size="10">КУБА</text>
+
+        <!-- Гольфстрим -->
+        <path class="stream" d="M 420 640 C 470 540, 560 500, 640 430 S 760 300, 830 240"/>
+        <text class="lbl-sm" x="700" y="470" font-size="10" fill="#3d8b9c">ГОЛЬФСТРИМ</text>
+
+        <!-- район поиска -->
+        <circle class="search-area" cx="540" cy="330" r="150"/>
+        <text class="lbl-sm" x="540" y="196" font-size="10" text-anchor="middle" fill="#c9a227">РАЙОН ПОИСКА</text>
+
+        <!-- маршруты -->
+        <path class="route-mariner" id="marinerPath" d="M 448 495 C 500 480, 545 455, 575 420"/>
+        <path class="route" id="routePath" d="M 448 495 C 510 470, 545 420, 552 360 C 558 300, 520 250, 478 215 C 450 190, 440 165, 452 140"/>
+        <path class="route-uncertain" d="M 452 140 C 470 115, 505 105, 540 118"/>
+
+        <!-- маркеры -->
+        <g class="map-marker" data-event="0" tabindex="0" role="button" aria-label="Форт-Лодердейл — вылет звена">
+          <circle class="pulse" cx="448" cy="495" r="8"/>
+          <circle class="core" cx="448" cy="495" r="7"/>
+          <text x="448" y="522" text-anchor="middle">ФОРТ-ЛОДЕРДЕЙЛ · ВЫЛЕТ 14:10</text>
+        </g>
+        <g class="map-marker" data-event="2" tabindex="0" role="button" aria-label="Последний сигнал звена">
+          <circle class="pulse red" cx="520" cy="250" r="8"/>
+          <circle class="core red" cx="520" cy="250" r="7"/>
+          <text x="520" y="232" text-anchor="middle">ПОСЛЕДНИЙ СИГНАЛ · 15:40</text>
+        </g>
+        <g class="map-marker" data-event="4" tabindex="0" role="button" aria-label="Исчезновение Mariner">
+          <circle class="pulse teal" cx="575" cy="420" r="8"/>
+          <circle class="core teal" cx="575" cy="420" r="7"/>
+          <text x="575" y="448" text-anchor="middle">MARINER · 19:04</text>
+        </g>
+        <g class="map-marker" data-event="5" tabindex="0" role="button" aria-label="Район поисков">
+          <circle class="pulse" cx="540" cy="330" r="8"/>
+          <circle class="core" cx="540" cy="330" r="7"/>
+          <text x="540" y="358" text-anchor="middle">ЦЕНТР ПОИСКА</text>
+        </g>
+        <text x="540" y="118" font-size="20" fill="#c9a227" font-family="Playfair Display, serif" font-weight="700">?</text>
+      </svg>
+
+      <div class="map-legend">
+        <span><i></i>Маршрут звена</span>
+        <span><i class="dash"></i>Предполагаемый путь</span>
+        <span><i class="dash teal"></i>Маршрут Mariner</span>
+        <span><i class="circ"></i>Район поиска</span>
+      </div>
+      <p class="map-hint">НАЖМИТЕ НА <b>МАРКЕР</b>, ЧТОБЫ ОТКРЫТЬ ДОСЬЕ СОБЫТИЯ · КАРТА СХЕМАТИЧНА</p>
+    </div>
+  </div>
+</section>
+
+<!-- ТАЙМЛАЙН -->
+<section class="sec" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-num">02 · ТАЙМЛАЙН</p>
+      <h2>Хроника исчезновения</h2>
+      <p>От вылета звена до выводов комиссии — десять ключевых событий. Прокручивайте страницу, а карточки открывайте для подробностей.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter-btn on" data-filter="all">Все события</button>
+      <button class="filter-btn" data-filter="flight">Полёт</button>
+      <button class="filter-btn" data-filter="search">Поиск</button>
+      <button class="filter-btn" data-filter="investigation">Расследование</button>
+    </div>
+
+    <div class="timeline" id="timelineList"></div>
+    <p class="tl-hint">НАЖМИТЕ НА КАРТОЧКУ, ЧТОБЫ ОТКРЫТЬ ДОСЬЕ · В ОКНЕ РАБОТАЮТ СТРЕЛКИ <b>←</b> <b>→</b></p>
+  </div>
+</section>
+
+<!-- РАДИОЖУРНАЛ -->
+<section class="sec" id="radio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-num">03 · РАДИОСВЯЗЬ</p>
+      <h2>Журнал радиопереговоров</h2>
+      <p>Восстановленная по записям диспетчеров лента последних сеансов связи. Нажмите «Воспроизвести», чтобы услышать тишину между строками.</p>
+    </div>
+
+    <div class="radio-shell reveal">
+      <div class="radio-head">
+        <span class="live"><i></i>ЗАПИСЬ · FLIGHT 19 · 05.12.1945</span>
+        <span>ЧАСТОТА 3105 КГЦ</span>
+      </div>
+      <div class="radio-body" id="radioBody">
+        <p class="radio-line dim">— Лента пуста. Нажмите «Воспроизвести запись». —</p>
+      </div>
+      <div class="radio-foot">
+        <button class="radio-btn" id="radioBtn">▶ Воспроизвести запись</button>
+        <span class="radio-note">ВОСПРОИЗВЕДЕНИЕ ТЕКСТОВОЕ · ПО ЗАПИСЯМ ДИСПЕТЧЕРОВ БАЗЫ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ВЕРСИИ -->
+<section class="sec" id="theories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-num">04 · ВЕРСИИ</p>
+      <h2>Что могло произойти</h2>
+      <p>Рациональные объяснения и популярные мифы — с оценкой правдоподобия. Нажмите на карточку, чтобы раскрыть подробности.</p>
+    </div>
+
+    <div class="theories" id="theoriesGrid"></div>
+  </div>
+</section>
+
+<!-- ИТОГИ -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-num">05 · ИТОГИ</p>
+      <h2>Известно и неизвестно</h2>
+      <p>Спустя восемьдесят лет дело рейса 19 остаётся открытым. Вот где заканчивается факт и начинается тайна.</p>
+    </div>
+
+    <div class="dual">
+      <div class="panel known reveal">
+        <h3>Что известно</h3>
+        <p class="psub">Подтверждено документами и записями</p>
+        <ul>
+          <li><span class="mark">✓</span>Время вылета и состав звена — 5 Avenger, 14 человек</li>
+          <li><span class="mark">✓</span>Последнее сообщение звена — 15:40, курс на север</li>
+          <li><span class="mark">✓</span>Mariner вылетел в 19:04 и пропал через 23 минуты</li>
+          <li><span class="mark">✓</span>Погода в начале дня была ясной, к вечеру ухудшилась</li>
+          <li><span class="mark">✓</span>Поиск был крупнейшим в мирное время — 300+ самолётов</li>
+          <li><span class="mark">✓</span>Ни одного обломка не найдено</li>
+        </ul>
+      </div>
+      <div class="panel unknown reveal" style="--d:.12s">
+        <h3>Что неизвестно</h3>
+        <p class="psub">Вопросы без ответов</p>
+        <ul>
+          <li><span class="mark">?</span>Точное место падения самолётов</li>
+          <li><span class="mark">?</span>Причина отказа компасов</li>
+          <li><span class="mark">?</span>Судьба экипажа Mariner</li>
+          <li><span class="mark">?</span>Почему океан не оставил ни одного следа</li>
+          <li><span class="mark">?</span>Последние минуты полёта звена</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="quote reveal">
+      <p>«Все самолёты в плотном строю. Мы летим на север. Мы не знаем, где океан. Мы не знаем, где земля».</p>
+      <cite>— Лейтенант Чарльз Тейлор · последнее сообщение звена · 15:40, 5 декабря 1945</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer>
+  <div class="wrap">
+    <p class="f-title">Рейс <span>19</span></p>
+    <p class="f-meta">5 ДЕКАБРЯ 1945 · 28°35′ С.Ш. · 80° З.Д.<br>ФОРТ-ЛОДЕРДЕЙЛ — АТЛАНТИКА</p>
+    <p class="f-note">Страница создана в ознакомительных целях. События изложены по открытым источникам: архивам ВМС США и исследованиям авиакатастроф.</p>
+	<p class="f-note"><a href="https://untoldarchive.com/reys19/">Новая версия сайта</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-box">
+    <button class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+    <div class="stamp">Дело № 19</div>
+    <p class="modal-kicker" id="modalKicker">Событие</p>
+    <div class="modal-time" id="modalTime">14:10</div>
+    <p class="modal-date" id="modalDate">5 декабря 1945</p>
+    <h3 id="modalTitle">Заголовок</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-facts">
+      <h4>Ключевые факты</h4>
+      <ul id="modalFacts"></ul>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-nav">
+        <button class="mbtn" id="modalPrev">← Назад</button>
+        <button class="mbtn" id="modalNext">Вперёд →</button>
+      </div>
+      <span class="modal-count" id="modalCount">1 / 10</span>
+      <button class="mbtn close" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ: СОБЫТИЯ ТАЙМЛАЙНА
+============================================================ */
+const CATS = {
+  flight: 'Полёт',
+  search: 'Поиск',
+  investigation: 'Расследование'
+};
+
+const EVENTS = [
+  {
+    time: '14:10', date: '5 декабря 1945', cat: 'flight',
+    title: 'Вылет звена «Проблема №1»',
+    short: 'Пять торпедоносцев TBM Avenger покидают базу Форт-Лодердейл. На борту — 14 пилотов. Командир звена — лейтенант Чарльз Тейлор.',
+    full: 'В 14:10 с базы NAS Форт-Лодердейл взлетает звено из пяти торпедоносцев TBM Avenger. Это учебный полёт «Проблема №1»: отработка бомбометания по цели у Багамских островов и навигации в открытом море.\n\nКомандир звена — 28-летний лейтенант Чарльз Тейлор, опытный боевой пилот, но во Флориде он оказался совсем недавно и плохо знал район. Погода в начале дня ясная, видимость отличная. Ничто не предвещает беды.',
+    facts: ['5 самолётов TBM-3 Avenger', '14 пилотов и воздушных стрелков', 'Учебный полёт «Проблема №1»: бомбометание + навигация', 'Командир — лейтенант Чарльз Тейлор, 28 лет']
+  },
+  {
+    time: '≈15:00', date: '5 декабря 1945', cat: 'flight',
+    title: 'Первые тревожные сигналы',
+    short: 'Тейлор сообщает на базу: компасы вышли из строя, пилоты не могут определить своё положение.',
+    full: 'Около трёх часов дня Тейлор выходит на связь с диспетчером базы, лейтенантом Робертом Коксом. Компасы на самолётах звена вышли из строя, и пилоты не могут определить своё положение.\n\n«Диспетчер, у нас отказали компасы. Самолёт выглядит странно. Мы не знаем, где мы». Кокс предлагает лететь на запад, к Флоридскому побережью, но Тейлор отвечает, что не знает, где запад. Звено, по всей видимости, находится над Атлантикой к востоку от Флориды.',
+    facts: ['Компасы звена отказали', 'Диспетчер — лейтенант Роберт Кокс', 'Тейлор: «Мы не знаем, где мы»', 'Пилоты видят внизу незнакомый ландшафт']
+  },
+  {
+    time: '15:40', date: '5 декабря 1945', cat: 'flight',
+    title: 'Последнее сообщение звена',
+    short: '«Мы летим на север... Мы не знаем, где океан. Мы не знаем, где земля». Связь обрывается.',
+    full: 'В 15:40 Тейлор передаёт последнее сообщение: «Все самолёты в плотном строю. Мы летим на север. Мы не знаем, где океан. Мы не знаем, где земля».\n\nПосле этого связь со звеном обрывается. Запаса топлива должно было хватить примерно до 17:30–18:00. Куда именно летели самолёты в последние минуты — неизвестно: ни радиопеленги, ни свидетелей на воде не было.',
+    facts: ['Последний сеанс связи — 15:40', 'Курс — на север, строй плотный', 'Топлива — примерно до 18:00', 'После 15:40 — полная тишина']
+  },
+  {
+    time: '17:50', date: '5 декабря 1945', cat: 'search',
+    title: 'Звено не вернулось',
+    short: 'Срок возвращения истёк. Командование объявляет тревогу и запрашивает помощь у соседних баз.',
+    full: 'К 17:50 звено так и не вернулось на базу. Командование объявляет тревогу: пять самолётов и четырнадцать человек считаются пропавшими.\n\nЗапросы о помощи уходят соседним базам ВМС и береговой охране. Начинается подготовка к поисковой операции — крупнейшей в мирное время в истории США.',
+    facts: ['17:50 — срок возвращения истёк', 'Объявлена тревога', 'Запрошена помощь соседних баз']
+  },
+  {
+    time: '19:04', date: '5 декабря 1945', cat: 'search',
+    title: 'Исчезновение спасательного Mariner',
+    short: 'Из Форт-Лодердейла вылетает PBM Mariner с 13 людьми на борту. Через 23 минуты связь с ним теряется.',
+    full: 'В 19:04 из Форт-Лодердейла на поиски вылетает спасательный гидроплан PBM Mariner под командованием капитана Джорджа Ставерза. На борту — 13 человек.\n\nЧерез 23 минуты, в 19:27, с самолёта приходит слабый, обрывистый сигнал — и связь теряется навсегда. Mariner не возвращается. Обломков, тел и следов не найдено до сих пор.',
+    facts: ['13 человек на борту Mariner', 'Последний сигнал — 19:27', 'Ни обломков, ни тел', 'Вторая катастрофа за один вечер']
+  },
+  {
+    time: '6–10 дек.', date: '6–10 декабря 1945', cat: 'search',
+    title: 'Крупнейшая поисковая операция',
+    short: 'Более 300 самолётов и 16 кораблей ВМС США прочёсывают район к востоку от Флориды и Багамских островов.',
+    full: '6 декабря начинается масштабная поисковая операция. Более 300 самолётов и 16 кораблей ВМС США прочёсывают район к востоку от Флориды и Багамских островов — в общей сложности десятки тысяч квадратных километров.\n\nВ поисках участвуют даже дирижабли и гражданские суда. Но океан молчит: ни одного обломка, ни одного масляного пятна, ни одного спасательного плота.',
+    facts: ['300+ самолётов', '16 кораблей ВМС', 'Десятки тысяч км² прочёсано', 'Ни одного следа']
+  },
+  {
+    time: '10 дек.', date: '10 декабря 1945', cat: 'search',
+    title: 'Поиск прекращён. Следов нет',
+    short: 'После пяти дней поисков ВМС сворачивают операцию. Ни одного обломка, ни одного масляного пятна.',
+    full: '10 декабря, после пяти дней поисков, ВМС официально сворачивают операцию. Район исчезновения обследован настолько тщательно, насколько это позволяли средства 1945 года.\n\nНи пяти Avenger, ни одного Mariner. Ни тел, ни обломков, ни следов топлива на воде. Именно это отсутствие следов и сделало случай уникальным: обычно океан так или иначе что-то отдаёт.',
+    facts: ['Поиск длился 5 дней', 'Обломков не найдено', 'Операция официально завершена']
+  },
+  {
+    time: 'Дек. 1945', date: 'Декабрь 1945', cat: 'investigation',
+    title: 'Выводы комиссии ВМС',
+    short: 'Комиссия приходит к выводу: пилоты потеряли ориентацию из-за отказа компасов и ухудшения погоды.',
+    full: 'Комиссия ВМС приходит к выводу: пилоты потеряли ориентацию из-за отказа компасов, а ухудшение погоды лишило их последних ориентиров. Официальная версия — вынужденная посадка на воду.\n\nОднако комиссия не смогла ответить на главный вопрос: почему не найдено ни одного обломка? Avenger тонули медленно и обычно оставляли следы. Здесь — ничего.',
+    facts: ['Причина — дезориентация', 'Компасы Avenger имели известные проблемы', 'Погода к вечеру ухудшилась', 'Вопрос обломков остался без ответа']
+  },
+  {
+    time: '1986–1990-е', date: '1986–1990-е годы', cat: 'investigation',
+    title: 'Находки, которые не оказались рейсом 19',
+    short: 'У берегов Флориды находят обломки Avenger. Экспертиза показывает: это самолёт рейса 49, пропавшего в 1943 году.',
+    full: 'В 1986 году у берегов Флориды находят обломки торпедоносца Avenger, и в прессе появляются заголовки о «найденном рейсе 19». Экспертиза, однако, показывает: это самолёт звена рейса 49, пропавшего в 1943 году.\n\nНаходка подтвердила главное: обломки Avenger в этих водах всё-таки находят — но не рейса 19. Случай остался без материальных доказательств.',
+    facts: ['1986 — найдены обломки Avenger', 'Экспертиза: это рейс 49 (1943)', 'Рейс 19 не найден']
+  },
+  {
+    time: 'Сегодня', date: 'Наши дни', cat: 'investigation',
+    title: 'Дело не закрыто',
+    short: 'Ни одного подтверждённого обломка рейса 19 не найдено до сих пор. Случай остаётся самым известным исчезновением в авиации.',
+    full: 'Спустя 80 лет ни одного подтверждённого обломка рейса 19 не найдено. Дело формально закрыто, но как авиационная загадка оно живёт в учебниках по безопасности полётов.\n\nСовременные версии не нуждаются в мистике: цепочка неудач — отказ компасов, неопытность командира в районе, ухудшение погоды, мощное течение Гольфстрима и несовершенство навигации 1940-х. Этого достаточно, чтобы потерять пять самолётов в океане.',
+    facts: ['0 подтверждённых обломков', '27 человек не вернулись', 'Случай изучают в курсах безопасности полётов']
+  }
+];
+
+/* ============================================================
+   ДАННЫЕ: ВЕРСИИ
+============================================================ */
+const THEORIES = [
+  { title: 'Отказ компасов и дезориентация', p: 90,
+    text: 'Компасы на Avenger страдали от помех бортовой электроники, а в звене не было ни одного опытного штурмана. Потеряв курс, пилоты ушли в открытый океан.',
+    extra: 'Компасы на Avenger страдали от помех бортовой электроники, а в звене не было ни одного опытного штурмана. Потеряв курс, пилоты ушли в открытый океан, где не было ни ориентиров, ни шансов на спасение. Это официальная версия ВМС США.' },
+  { title: 'Человеческий фактор', p: 80,
+    text: 'Тейлор был отличным боевым пилотом, но во Флориде оказался впервые и плохо знал район. Стресс и неверные решения в критический момент.',
+    extra: 'Тейлор был отличным боевым пилотом, но во Флориде оказался впервые и плохо знал район. Стресс, усталость и неверные решения в критический момент — классический сценарий авиакатастроф, хорошо известный по статистике.' },
+  { title: 'Ухудшение погоды', p: 75,
+    text: 'К вечеру над Атлантикой усиливался ветер, падала видимость. Самолёты с малым запасом топлива не могли долго бороться со встречным ветром.',
+    extra: 'К вечеру над Атлантикой усиливался ветер и падала видимость. Самолёты с малым запасом топлива не могли долго бороться со встречным ветром и были вынуждены садиться на воду.' },
+  { title: 'Гольфстрим', p: 70,
+    text: 'Мощное течение со скоростью до 9 км/ч могло за считанные часы унести лёгкие обломки далеко за пределы района поисков.',
+    extra: 'Гольфстрим со скоростью до 9 км/ч мог за считанные часы унести лёгкие обломки далеко за пределы района поисков — в открытый океан, где их уже никто не искал.' },
+  { title: 'Неточность радиопеленгации', p: 60,
+    text: 'Пеленги 1940-х давали ошибку в десятки километров, а береговые станции не покрывали район к востоку от Флориды. Навести звено было просто нечем.',
+    extra: 'Радиопеленгация 1940-х давала ошибку в десятки километров, а береговые станции не покрывали район к востоку от Флориды. Навести звено было просто нечем — диспетчеры делали всё, что могли.' },
+  { title: 'Магнитные аномалии', p: 20,
+    text: 'В районе Бермудского треугольника не зафиксировано магнитных аномалий, способных вывести из строя компасы. Версия не имеет доказательств.',
+    extra: 'В районе Бермудского треугольника не зафиксировано магнитных аномалий, способных вывести из строя компасы. Отказы компасов на Avenger объясняются конструктивными особенностями, а не геофизикой.' },
+  { title: 'Мистика и НЛО', p: 5,
+    text: 'Популярная культура, но ни одного материального доказательства за восемьдесят лет. Океан и цепочка неудач объясняют всё.',
+    extra: 'НЛО, телепортация и «зона аномалий» — продукт массовой культуры. За 80 лет не найдено ни одного материального подтверждения. Океан и цепочка неудач объясняют исчезновение без мистики.' }
+];
+
+/* ============================================================
+   ДАННЫЕ: РАДИОЖУРНАЛ
+============================================================ */
+const RADIO = [
+  { t: '14:10', w: 'ДИСПЕТЧЕР', x: 'Звено 19, курс на восток, высота 1 200 метров. Принято.' },
+  { t: '15:00', w: 'ТЕЙЛОР', x: 'Диспетчер, у нас отказали компасы. Самолёт выглядит странно. Мы не знаем, где мы.' },
+  { t: '15:10', w: 'ДИСПЕТЧЕР', x: 'Попробуйте определить положение по солнцу. Летите на запад, к побережью.' },
+  { t: '15:25', w: 'ТЕЙЛОР', x: 'Мы пролетаем над маленьким островом. Не Багамы. И не Флорида.' },
+  { t: '15:40', w: 'ТЕЙЛОР', x: 'Все самолёты в плотном строю. Мы летим на север. Мы не знаем, где океан. Мы не знаем, где земля.' },
+  { t: '19:04', w: 'MARINER', x: 'Выхожу на поиск. Видимость хорошая, море спокойное.' },
+  { t: '19:27', w: 'MARINER', x: '...сигнал слабый... связь... — обрыв —' }
+];
+
+/* ============================================================
+   УТИЛИТЫ
+============================================================ */
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+
+/* ============================================================
+   ТАЙМЛАЙН: РЕНДЕР
+============================================================ */
+const tlList = $('#timelineList');
+
+function cardHTML(e, idx, side) {
+  return `
+  <article class="tl-item ${side} reveal">
+    <span class="tl-dot" aria-hidden="true"></span>
+    <button class="tl-card" data-idx="${idx}" aria-label="Открыть досье: ${e.title}">
+      <span class="tl-top">
+        <span class="tl-date">${e.date}</span>
+        <span class="tl-time">${e.time}</span>
+      </span>
+      <span class="tl-title">${e.title}</span>
+      <span class="tl-short">${e.short}</span>
+      <span class="tl-foot">
+        <span class="tag ${e.cat}">${CATS[e.cat]}</span>
+        <span class="tl-open">Открыть досье →</span>
+      </span>
+    </button>
+  </article>`;
+}
+
+function renderTimeline(filter) {
+  const list = EVENTS
+    .map((e, i) => ({ e, i }))
+    .filter(o => filter === 'all' || o.e.cat === filter);
+  tlList.innerHTML = list.map((o, k) => cardHTML(o.e, o.i, k % 2 === 0 ? 'left' : 'right')).join('');
+  $$('.tl-card', tlList).forEach(card => {
+    card.addEventListener('click', () => openModal(+card.dataset.idx));
+  });
+  observeReveals(tlList);
+}
+
+$('#filters').addEventListener('click', ev => {
+  const btn = ev.target.closest('.filter-btn');
+  if (!btn) return;
+  $$('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTimeline(btn.dataset.filter);
+});
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО
+============================================================ */
+const modal = $('#modal');
+let currentIdx = 0;
+
+function fillModal(idx) {
+  const e = EVENTS[idx];
+  currentIdx = idx;
+  $('#modalKicker').textContent = 'Событие · ' + CATS[e.cat];
+  $('#modalTime').textContent = e.time;
+  $('#modalDate').textContent = e.date;
+  $('#modalTitle').textContent = e.title;
+  $('#modalBody').innerHTML = e.full.split('\n\n').map(p => `<p>${p}</p>`).join('');
+  $('#modalFacts').innerHTML = e.facts.map(f => `<li>${f}</li>`).join('');
+  $('#modalCount').textContent = (idx + 1) + ' / ' + EVENTS.length;
+}
+
+function openModal(idx) {
+  fillModal(idx);
+  modal.classList.add('open');
+  document.body.classList.add('lock');
+  $('#modalX').focus();
+}
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.classList.remove('lock');
+}
+function stepModal(d) {
+  const next = (currentIdx + d + EVENTS.length) % EVENTS.length;
+  const box = $('.modal-box');
+  box.style.opacity = '0';
+  setTimeout(() => { fillModal(next); box.style.opacity = '1'; }, 160);
+}
+
+$('#modalX').addEventListener('click', closeModal);
+$('#modalClose').addEventListener('click', closeModal);
+$('#modalBg').addEventListener('click', closeModal);
+$('#modalPrev').addEventListener('click', () => stepModal(-1));
+$('#modalNext').addEventListener('click', () => stepModal(1));
+document.addEventListener('keydown', ev => {
+  if (!modal.classList.contains('open')) return;
+  if (ev.key === 'Escape') closeModal();
+  if (ev.key === 'ArrowLeft') stepModal(-1);
+  if (ev.key === 'ArrowRight') stepModal(1);
+});
+
+/* ============================================================
+   ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
+============================================================ */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('visible');
+      revealIO.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function observeReveals(root) {
+  $$('.reveal:not(.visible)', root || document).forEach(el => revealIO.observe(el));
+}
+
+/* ============================================================
+   СЧЁТЧИКИ СТАТИСТИКИ
+============================================================ */
+const countIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    const target = +el.dataset.count;
+    const dur = 1300;
+    const t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * eased);
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+    countIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+$$('[data-count]').forEach(el => countIO.observe(el));
+
+/* ============================================================
+   КАРТА: МАРШРУТ, МАРКЕРЫ, КООРДИНАТЫ
+============================================================ */
+const routePath = $('#routePath');
+const rLen = routePath.getTotalLength();
+routePath.style.strokeDasharray = rLen;
+routePath.style.strokeDashoffset = rLen;
+
+const mapIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      routePath.style.strokeDashoffset = '0';
+      mapIO.disconnect();
+    }
+  });
+}, { threshold: 0.35 });
+mapIO.observe($('#mapSvg'));
+
+$$('.map-marker').forEach(m => {
+  const open = () => openModal(+m.dataset.event);
+  m.addEventListener('click', open);
+  m.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+  });
+});
+
+const coordsEl = $('#coords');
+$('#mapSvg').addEventListener('mousemove', ev => {
+  const r = ev.currentTarget.getBoundingClientRect();
+  const x = (ev.clientX - r.left) / r.width;
+  const y = (ev.clientY - r.top) / r.height;
+  const lat = (32 - y * 10).toFixed(1);
+  const lon = (74 + x * 12).toFixed(1);
+  coordsEl.textContent = 'КУРСОР: ' + lat + '° С.Ш. · ' + lon + '° З.Д.';
+});
+$('#mapSvg').addEventListener('mouseleave', () => {
+  coordsEl.textContent = 'КУРСОР: — · —';
+});
+
+/* ============================================================
+   КОМПАС: ДЕЛЕНИЯ
+============================================================ */
+(function buildCompass() {
+  const g = $('#compassTicks');
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 60; i++) {
+    const a = (i * 6) * Math.PI / 180;
+    const r1 = i % 5 === 0 ? 86 : 91;
+    const r2 = 96;
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', 100 + r1 * Math.sin(a));
+    line.setAttribute('y1', 100 - r1 * Math.cos(a));
+    line.setAttribute('x2', 100 + r2 * Math.sin(a));
+    line.setAttribute('y2', 100 - r2 * Math.cos(a));
+    line.setAttribute('stroke', '#eadfc0');
+    line.setAttribute('stroke-width', i % 5 === 0 ? '1.4' : '0.6');
+    line.setAttribute('opacity', '0.7');
+    g.appendChild(line);
+  }
+})();
+
+/* ============================================================
+   ГЕРОЙ: КАНВАС «ОКЕАН»
+============================================================ */
+(function ocean() {
+  const cv = $('#ocean');
+  const ctx = cv.getContext('2d');
+  let W, H, parts = [], rings = [], t = 0;
+
+  function resize() {
+    W = cv.width = cv.offsetWidth * devicePixelRatio;
+    H = cv.height = cv.offsetHeight * devicePixelRatio;
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  for (let i = 0; i < 70; i++) {
+    parts.push({
+      x: Math.random(), y: Math.random(),
+      s: Math.random() * 1.6 + 0.4,
+      v: Math.random() * 0.0006 + 0.0002,
+      ph: Math.random() * Math.PI * 2
+    });
+  }
+
+  function wave(base, amp, len, speed, color, alpha) {
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) {
+      const y = base + Math.sin(x / len + t * speed) * amp + Math.sin(x / (len * 0.4) + t * speed * 1.6) * amp * 0.4;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function frame() {
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+
+    // глубина
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#0a1c2e');
+    grad.addColorStop(0.6, '#081422');
+    grad.addColorStop(1, '#050b12');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // волны
+    wave(H * 0.62, 26 * devicePixelRatio, 320 * devicePixelRatio, 0.5, '#12314a', 0.55);
+    wave(H * 0.72, 34 * devicePixelRatio, 260 * devicePixelRatio, 0.7, '#0e2a40', 0.7);
+    wave(H * 0.84, 42 * devicePixelRatio, 210 * devicePixelRatio, 0.9, '#0a2033', 0.9);
+
+    // сонарные кольца
+    if (Math.random() < 0.008 && rings.length < 4) {
+      rings.push({ x: Math.random() * W, y: H * (0.55 + Math.random() * 0.3), r: 10, a: 0.5 });
+    }
+    rings = rings.filter(r => r.a > 0.01);
+    rings.forEach(r => {
+      r.r += 2.2 * devicePixelRatio;
+      r.a *= 0.985;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(201,162,39,${r.a})`;
+      ctx.lineWidth = 1.2 * devicePixelRatio;
+      ctx.stroke();
+    });
+
+    // частицы-брызги
+    parts.forEach(p => {
+      p.y -= p.v;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.4 + p.ph));
+      ctx.beginPath();
+      ctx.arc(p.x * W, p.y * H, p.s * devicePixelRatio, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(234,223,192,${0.35 * tw})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ============================================================
+   РАДИОЖУРНАЛ: ПЕЧАТАЮЩИЙСЯ ТЕКСТ
+============================================================ */
+const radioBody = $('#radioBody');
+const radioBtn = $('#radioBtn');
+let radioPlaying = false;
+
+function typeLine(i) {
+  if (i >= RADIO.length) {
+    const end = document.createElement('p');
+    end.className = 'radio-line dim';
+    end.textContent = '— ЗАПИСЬ ОКОНЧЕНА · ДАЛЬШЕ — ТИШИНА —';
+    radioBody.appendChild(end);
+    radioPlaying = false;
+    radioBtn.disabled = false;
+    radioBtn.textContent = '↻ Повторить запись';
+    return;
+  }
+  const L = RADIO[i];
+  const p = document.createElement('p');
+  p.className = 'radio-line';
+  p.innerHTML = `<span class="rt">[${L.t}]</span> <span class="rw">${L.w}:</span> <span class="rx"></span><span class="cursor"></span>`;
+  radioBody.appendChild(p);
+  const target = p.querySelector('.rx');
+  const cursor = p.querySelector('.cursor');
+  let c = 0;
+  (function typeChar() {
+    if (c <= L.x.length) {
+      target.textContent = L.x.slice(0, c);
+      c++;
+      setTimeout(typeChar, 16 + Math.random() * 22);
+    } else {
+      cursor.remove();
+      setTimeout(() => typeLine(i + 1), 650);
+    }
+  })();
+}
+
+radioBtn.addEventListener('click', () => {
+  if (radioPlaying) return;
+  radioPlaying = true;
+  radioBtn.disabled = true;
+  radioBtn.textContent = '● Идёт запись...';
+  radioBody.innerHTML = '';
+  typeLine(0);
+});
+
+/* ============================================================
+   ВЕРСИИ: КАРТОЧКИ
+============================================================ */
+$('#theoriesGrid').innerHTML = THEORIES.map((th, i) => `
+  <article class="theory reveal" style="--d:${(i % 3) * 0.1}s">
+    <button class="theory-head" aria-expanded="false">
+      <span>
+        <span class="theory-num">ВЕРСИЯ ${String(i + 1).padStart(2, '0')}</span>
+        <h3>${th.title}</h3>
+      </span>
+      <span class="plus">+</span>
+    </button>
+    <p>${th.text}</p>
+    <div class="theory-extra"><div><p>${th.extra}</p></div></div>
+    <div class="meter">
+      <div class="ml"><span>Правдоподобие</span><b>${th.p}%</b></div>
+      <div class="bar"><i style="--p:${th.p}%"></i></div>
+    </div>
+  </article>`).join('');
+
+$$('.theory-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const card = head.closest('.theory');
+    card.classList.toggle('open');
+    head.setAttribute('aria-expanded', card.classList.contains('open'));
+  });
+});
+
+const theoryIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('inview');
+      theoryIO.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.3 });
+$$('.theory').forEach(el => theoryIO.observe(el));
+
+/* ============================================================
+   ПРОГРЕСС СКРОЛЛА, КНОПКА НАВЕРХ, АКТИВНЫЙ РАЗДЕЛ
+============================================================ */
+const toTop = $('#toTop');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const k = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  $('#progress').style.width = (k * 100) + '%';
+  toTop.classList.toggle('show', h.scrollTop > 600);
+}, { passive: true });
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+const navLinks = $$('#nav a');
+const secIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+['top', 'map', 'timeline', 'radio', 'theories', 'summary'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) secIO.observe(el);
+});
+
+/* ============================================================
+   СТАРТ
+============================================================ */
+renderTimeline('all');
+observeReveals(document);
+</script>
+</body>
+</html>
